@@ -1,0 +1,12 @@
+{
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([\\s\\S]*?)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cx\\(([\\s\\S]*?)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["variants\\s*:\\s*\\{([\\s\\S]*?)\\}", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  }
+}
