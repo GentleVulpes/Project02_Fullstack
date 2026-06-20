@@ -99,38 +99,6 @@ class UserController {
 
 
   //Middlewares-----------------------------------------------------------------------------------------------------------
-  // verifyLoginRate = (
-  //   req: express.Request,
-  //   res: express.Response,
-  //   next: express.NextFunction,
-  // ) => {
-  //   const ip = req.ip || req.socket.remoteAddress || "unknown";
-  //   const currentTime = Date.now();
-  //   const attempt = this.loginAttempts.get(ip);
-
-  //   if (!attempt) {
-  //     this.loginAttempts.set(ip, { count: 1, startTime: currentTime });
-  //     return next();
-  //   }
-
-  //   if (
-  //     currentTime - attempt.startTime >
-  //     Number(process.env.LOGIN_TIME_WINDOW)
-  //   ) {
-  //     this.loginAttempts.set(ip, { count: 1, startTime: currentTime });
-  //     next();
-  //   }
-  //   attempt.count++;
-
-  //   if (attempt.count > Number(process.env.LOGIN_MAX_ATTEMPTS)) {
-  //     const message = 'too many login attempts!';
-  //     writeLog(message, 'Error');
-  //     return res.status(429).json({
-  //       error: `${message}`,
-  //     });
-  //   }
-  //   return next();
-  // };
 
 verifyLoginRate = (
   req: express.Request,
@@ -454,51 +422,6 @@ class CountryController {
     }
   }
 
-  // async updateByName(req: express.Request, res: express.Response) {
-  //   try {
-  //     const {
-  //       name,
-  //       capital,
-  //       region,
-  //       subregion,
-  //       population,
-  //       flag,
-  //       language,
-  //       currencies,
-  //     } = req.params;
-
-  //     if (!name || !capital || !region || !subregion || !population || !flag || !language || !currencies) {
-  //       const message = 'name is required!';
-  //       writeLog(message, 'Error');
-  //       return res.status(400).json({ error: `${message}` });
-  //     }
-
-  //     const country = 
-  //       await this.countryRepository.updateByName(String(name), 
-  //       {
-  //            name: String(name),
-  //           capital: String(capital),
-  //           region: String(region),
-  //           subregion: String(subregion),
-  //           population: Number(population),
-  //           flag: String(flag),
-  //           language: String(language),
-  //           currencies: String(currencies)
-
-  //         });
-
-
-  //     const message = `Country ${country!.name} updated successfully!`;
-  //     writeLog(message, 'Message');
-  //     return compressData(res, country, 200);
-  //   } catch (error: unknown) {
-  //     if (error instanceof Error) {
-  //       const message = `${error.message}`;
-  //       writeLog(message, 'Error');
-  //       return res.status(500).json({ error: `${message}` });
-  //     }
-  //   }
-  // }
 
   async updateByName(req: express.Request, res: express.Response) {
     try {
