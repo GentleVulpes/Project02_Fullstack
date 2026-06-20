@@ -1,5 +1,3 @@
-console.log("=================== O INDEX.TS COMEÇOU A RODAR! ===================");
-
 import express from 'express';
 import https from 'https';
 import fs from 'fs';
@@ -12,10 +10,10 @@ import routes from './routes/routes';
 import 'dotenv/config';
 import { connectDatabase } from './config/database';
 import { log } from 'console';
-import { convertProcessSignalToExitCode } from 'util';
 
 const app = express();
-console.log('entrei');
+connectDatabase();
+
 
 if(!process.env.SESSION_SECRET) {
     throw new Error('session key not found!');
@@ -24,10 +22,6 @@ if(!process.env.PORT) {
     throw new Error('Port not found!');
 }
 
-// const sslOptions = {
-//     key: fs.readFileSync(path.join(__dirname, 'certificates', 'key.pem')),
-//     cert: fs.readFileSync(path.join(__dirname, 'certificates', 'cert.pem')),
-// }
 
 const keyPath = path.join(__dirname, 'certificates', 'key.pem');
 const certPath = path.join(__dirname, 'certificates', 'cert.pem');
@@ -56,7 +50,7 @@ app.use(session({
     secure: true, 
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24,
-    sameSite: 'lax',
+    sameSite: 'none',
     }
 }));
 

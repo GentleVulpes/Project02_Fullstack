@@ -78,12 +78,12 @@ class CountryRepository {
         return countriesModel.findOneAndDelete({name: name});
     }
 
-    async updateById(id: Country['_id']) {
+    async updateById(id: Country['_id'], data: Partial<Country>) {
         return countriesModel.findByIdAndUpdate(id);
     }
 
-    async updateByName(name: Country['name']) {
-        return countriesModel.findOneAndUpdate({name: name});
+    async updateByName(name: Country['name'], data: Partial<Country>) {
+        return countriesModel.findOneAndUpdate({name: name}, data, {new: true});
     }
 }
 

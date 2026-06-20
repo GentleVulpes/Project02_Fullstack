@@ -11,22 +11,12 @@ interface BaseFormProps {
 
 const BaseForm = ({ inputs, buttons, onSubmit }: BaseFormProps) => {
   return (
-    <form onSubmit={onSubmit} >
+    <form onSubmit={onSubmit}>
       {inputs.map((input, index) => {
-        return (
-          <Input
-            key={input.id + index}
-            {...input}
-          />
-        );
+        return <Input key={input.id + index} {...input} />;
       })}
       {buttons.map((button, index) => {
-        return (
-          <Button
-            key={button.name + index}
-            {...button}
-          />
-        );
+        return <Button key={button.name + index} {...button} />;
       })}
     </form>
   );

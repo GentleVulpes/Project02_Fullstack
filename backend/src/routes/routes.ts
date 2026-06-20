@@ -141,27 +141,24 @@ verifyLoginRate = (
   const currentTime = Date.now();
   const attempt = this.loginAttempts.get(ip);
 
-  // 1. Se é a primeira tentativa desse IP
   if (!attempt) {
     this.loginAttempts.set(ip, { count: 1, startTime: currentTime });
-    return next(); // 'return' garante que a execução pare aqui
+    return next(); 
   }
 
-  // 2. Se a janela de tempo já estourou, reinicia o contador
   if (currentTime - attempt.startTime > Number(process.env.LOGIN_TIME_WINDOW)) {
     this.loginAttempts.set(ip, { count: 1, startTime: currentTime });
-    return next(); // 'return' impede de executar o resto da função abaixo
+    return next(); 
   }
 
-  // 3. Se está dentro da janela de tempo, incrementa
   attempt.count++;
-  this.loginAttempts.set(ip, attempt); // Atualiza explicitamente no Map
+  this.loginAttempts.set(ip, attempt);
 
 
   if (attempt.count > Number(process.env.LOGIN_MAX_ATTEMPTS)) {
     const message = 'too many login attempts!';
     writeLog(message, 'Error');
-    return res.status(429).json({
+    return res.status(429).json(  {
       error: `${message}`,
     });
   }
@@ -429,13 +426,22 @@ class CountryController {
 
   async updateById(req: express.Request, res: express.Response) {
     try {
-      const { id } = req.body;
+      const { id,
+            name,
+            capital,
+            region,
+            subregion,
+            population,
+            flag,
+            language,
+            currencies,
+          } = req.body;
       if (!id) {
         const message = 'id is required!';
         writeLog(message, 'Error');
         return res.status(400).json({ error: `${message}` });
       }
-      const country = await this.countryRepository.updateById(id);
+      const country = await this.countryRepository.updateById(id, {name, capital, region, subregion, population, flag, language, currencies});
       const message = `Country ${country!.name} updated successfully!`;
       writeLog(message, 'Message');
       return compressData(res, country, 200);
@@ -448,16 +454,81 @@ class CountryController {
     }
   }
 
+  // async updateByName(req: express.Request, res: express.Response) {
+  //   try {
+  //     const {
+  //       name,
+  //       capital,
+  //       region,
+  //       subregion,
+  //       population,
+  //       flag,
+  //       language,
+  //       currencies,
+  //     } = req.params;
+
+  //     if (!name || !capital || !region || !subregion || !population || !flag || !language || !currencies) {
+  //       const message = 'name is required!';
+  //       writeLog(message, 'Error');
+  //       return res.status(400).json({ error: `${message}` });
+  //     }
+
+  //     const country = 
+  //       await this.countryRepository.updateByName(String(name), 
+  //       {
+  //            name: String(name),
+  //           capital: String(capital),
+  //           region: String(region),
+  //           subregion: String(subregion),
+  //           population: Number(population),
+  //           flag: String(flag),
+  //           language: String(language),
+  //           currencies: String(currencies)
+
+  //         });
+
+
+  //     const message = `Country ${country!.name} updated successfully!`;
+  //     writeLog(message, 'Message');
+  //     return compressData(res, country, 200);
+  //   } catch (error: unknown) {
+  //     if (error instanceof Error) {
+  //       const message = `${error.message}`;
+  //       writeLog(message, 'Error');
+  //       return res.status(500).json({ error: `${message}` });
+  //     }
+  //   }
+  // }
+
   async updateByName(req: express.Request, res: express.Response) {
     try {
-      const name  = String(req.params.name);
-      if (!name) {
-        const message = 'name is required!';
+      const { name } = req.params;
+      const { capital, region, subregion, population, flag, language, currencies } = req.body;
+
+      if (!name || !capital || !region || !subregion || !population || !flag || !language || !currencies) {
+        const message = 'Todos os campos são obrigatórios!';
         writeLog(message, 'Error');
         return res.status(400).json({ error: `${message}` });
       }
-      const country = await this.countryRepository.updateByName(name);
-      const message = `Country ${country!.name} updated successfully!`;
+
+      const country = await this.countryRepository.updateByName(String(name), {
+        name: String(name),
+        capital: String(capital),
+        region: String(region),
+        subregion: String(subregion),
+        population: Number(population),
+        flag: String(flag),
+        language: String(language),
+        currencies: String(currencies)
+      });
+
+      if (!country) {
+        const message = `Country ${name} not found!`;
+        writeLog(message, 'Error');
+        return res.status(404).json({ error: `${message}` });
+      }
+          
+      const message = `Country ${country.name} updated successfully!`;
       writeLog(message, 'Message');
       return compressData(res, country, 200);
     } catch (error: unknown) {
@@ -520,6 +591,9 @@ const routes = express.Router();
 //USER ROUTES-----------------------------------------------------------------------------------------
 routes.post( "/user/login", userController.verifyLoginRate, userController.login.bind(userController),);
 routes.post("/user/logout",validateSession, removeSession);
+routes.get("/user/verify-session", validateSession, (req: express.Request, res: express.Response) => {
+  return res.status(200).json({ isAuthenticated: true });
+});
 
 //COUNTRY ROUTES----------------------------------------------------------------------------------------
 routes.get("/countries/:name", validateSession, countryController.findByName.bind(countryController));

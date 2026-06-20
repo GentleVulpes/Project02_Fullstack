@@ -5,9 +5,11 @@ import type { InputProps } from "../ui/Input";
 import Toast from "../Toast";
 import { type toastType } from "../Toast";
 import { GlobalContext } from "../../contexts/GlobalContext";
+import { useNavigate } from "react-router-dom";
 
 const PageLogin = () => {
   const globalContext = React.useContext(GlobalContext);
+  const navigate = useNavigate();
   const [type, setType] = React.useState<toastType>(null);
   const [toastId, setToastId] = React.useState<number | null>(null);
   const inputs: InputProps[] = [
@@ -49,7 +51,7 @@ const PageLogin = () => {
     const currentPassword = passwordElement?.value;
 
     if (!currentEmail || !currentPassword) {
-        setToastId(Date.now());
+      setToastId(Date.now());
       setType("EMPTY_FIELDS");
       return;
     }
@@ -68,7 +70,9 @@ const PageLogin = () => {
       if (response.ok) {
         setToastId(Date.now());
         setType("LOGIN_SUCCESS");
-        form.reset();
+        setTimeout(() => {
+          navigate("/menu");
+        }, 3000);
         return;
       }
       if (response.status === 400 || response.status === 401) {
@@ -90,7 +94,7 @@ const PageLogin = () => {
         return;
       }
     } catch {
-        setToastId(Date.now());
+      setToastId(Date.now());
       setType("NETWORK_ERROR");
     }
   }
