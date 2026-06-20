@@ -11,7 +11,7 @@ interface BaseFormProps {
 
 const BaseForm = ({ inputs, buttons, onSubmit }: BaseFormProps) => {
   return (
-    <form onSubmit={onSubmit}>
+    <form className="flex flex-col w-1/3 justify-center m-auto gap-5" onSubmit={onSubmit}>
       {inputs.map((input, index) => {
         return <Input key={input.id + index} {...input} />;
       })}

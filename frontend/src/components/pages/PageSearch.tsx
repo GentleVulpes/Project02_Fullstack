@@ -7,6 +7,7 @@ import Toast from "../Toast";
 import { type toastType } from "../Toast";
 import Results, { type Country } from "../Results";
 import { useNavigate } from "react-router-dom";
+import LogoutButton from "../ui/LogoutButton";
 
 const PageSearch = () => {
   const globalContext = React.useContext(GlobalContext);
@@ -107,6 +108,7 @@ const PageSearch = () => {
   }
   return (
     <main>
+      <LogoutButton/>
       <BaseForm inputs={inputs} buttons={buttons} onSubmit={handleSubmit} />
       {type && <Toast key={toastId} type={type} duration={3000} />}
       {isSearchSuccessful && <Results results={searchResults} />}

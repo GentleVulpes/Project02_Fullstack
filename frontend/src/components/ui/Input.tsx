@@ -12,7 +12,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 const labelVariants = cva("", {
   variants: {
     variant: {
-      default: "block font-sans text-md text-white",
+      default: "block font-sans text-lg font-bold text-white",
     },
   },
   defaultVariants: {
@@ -20,11 +20,11 @@ const labelVariants = cva("", {
   },
 });
 
-const inputVariants = cva("", {
+const inputVariants = cva("py-1 px-4 rounded-sm", {
   variants: {
     variant: {
       default:
-        "bg-gray-700 border-gray-600 ring-0 focus:ring-1 focus:ring-gray-300",
+        "bg-gray-700 border-gray-600 ring-0 focus:ring-1 focus:ring-gray-300 text-white",
     },
   },
   defaultVariants: {

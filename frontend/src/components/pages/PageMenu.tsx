@@ -2,6 +2,7 @@ import React from "react";
 import LinkButton from "../ui/LinkButton";
 import { GlobalContext } from "../../contexts/GlobalContext";
 import { useNavigate } from "react-router-dom";
+import LogoutButton from "../ui/LogoutButton";
 
 const PageMenu = () => {
   const globalContext = React.useContext(GlobalContext);
@@ -19,6 +20,7 @@ const PageMenu = () => {
       <LinkButton name="Search" url="/search" />
       <LinkButton name="Update" url="/update" />
       <LinkButton name="Delete" url="/delete" />
+      <LogoutButton />
     </div>
   );
 };

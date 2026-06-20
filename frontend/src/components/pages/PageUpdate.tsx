@@ -6,6 +6,7 @@ import Toast from "../Toast";
 import type { toastType } from "../Toast";
 import { GlobalContext } from "../../contexts/GlobalContext";
 import { useNavigate } from "react-router-dom";
+import LogoutButton from "../ui/LogoutButton";
 
 const PageUpdate = () => {
   const globalContext = React.useContext(GlobalContext);
@@ -193,6 +194,7 @@ const PageUpdate = () => {
   }
   return (
     <main>
+        <LogoutButton/>
       <BaseForm inputs={inputs} buttons={buttons} onSubmit={handleSubmit} />
       {type && <Toast key={toastId} type={type} duration={3000} />}
     </main>
